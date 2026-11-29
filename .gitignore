@@ -1,0 +1,5 @@
+data/
+*.zip
+*.exe
+*.dll
+.env
