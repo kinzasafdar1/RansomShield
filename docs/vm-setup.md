@@ -1,0 +1,12 @@
+# Isolated analysis VM
+- Host: Windows, Oracle VirtualBox 7.2.22
+- Guest: Ubuntu 26.04.1 LTS (64-bit), VM name RansomShield-Lab
+- 6 GB RAM, 25 GB disk
+- Shared clipboard: disabled
+- Drag and drop: disabled
+- Shared folders: none
+- USB: controller enabled for mouse only; no device filters, no host devices attached
+- Network: NAT (needed to download samples)
+- Tools: git, Python 3 venv, requests
+- Snapshot: clean-before-samples (taken before any samples)
+- Rule: samples stay zipped and are never executed
