@@ -1,0 +1,146 @@
+[
+    {
+        "id": 1042,
+        "file": "invoice_scan.exe",
+        "source": "usb",
+        "time": "10:42",
+        "date": "01 Dec 2026",
+        "score": 0.96,
+        "pStatic": 0.58,
+        "pDynamic": 0.91,
+        "decoyHit": true,
+        "family": "LockBit",
+        "familyConf": 0.82,
+        "status": "quarantined",
+        "reasons": [
+            {
+                "text": "Touched a decoy file",
+                "value": 0.31
+            },
+            {
+                "text": "Rapid file changes (140 per second)",
+                "value": 0.24
+            },
+            {
+                "text": "Tried to delete backups",
+                "value": 0.19
+            },
+            {
+                "text": "Packed code section (entropy 7.8)",
+                "value": 0.12
+            },
+            {
+                "text": "Signed by a known publisher",
+                "value": -0.05
+            }
+        ],
+        "response": {
+            "quarantined": true,
+            "processKilled": true,
+            "networkBlocked": true,
+            "restored": 42,
+            "total": 45
+        }
+    },
+    {
+        "id": 1041,
+        "file": "resume_final.docm",
+        "source": "email",
+        "time": "10:31",
+        "date": "01 Dec 2026",
+        "score": 0.88,
+        "pStatic": 0.47,
+        "pDynamic": 0.93,
+        "decoyHit": false,
+        "family": null,
+        "familyConf": null,
+        "status": "quarantined",
+        "reasons": [
+            {
+                "text": "Macro with shell command",
+                "value": 0.31
+            },
+            {
+                "text": "High entropy embedded object",
+                "value": 0.09
+            },
+            {
+                "text": "Known sender domain",
+                "value": -0.04
+            }
+        ],
+        "response": {
+            "quarantined": true,
+            "processKilled": true,
+            "networkBlocked": true,
+            "restored": 0,
+            "total": 0
+        }
+    },
+    {
+        "id": 1040,
+        "file": "setup_7zip.exe",
+        "source": "download",
+        "time": "10:12",
+        "date": "01 Dec 2026",
+        "score": 0.04,
+        "pStatic": 0.04,
+        "pDynamic": null,
+        "decoyHit": false,
+        "family": null,
+        "familyConf": null,
+        "status": "allowed",
+        "reasons": [
+            {
+                "text": "Valid digital signature",
+                "value": -0.21
+            },
+            {
+                "text": "Low section entropy",
+                "value": -0.11
+            }
+        ],
+        "response": {
+            "quarantined": false,
+            "processKilled": false,
+            "networkBlocked": false,
+            "restored": 0,
+            "total": 0
+        }
+    },
+    {
+        "id": 1039,
+        "file": "update_helper.exe",
+        "source": "usb",
+        "time": "09:58",
+        "date": "01 Dec 2026",
+        "score": 0.91,
+        "pStatic": 0.88,
+        "pDynamic": 0.9,
+        "decoyHit": false,
+        "family": "Conti",
+        "familyConf": 0.71,
+        "status": "quarantined",
+        "reasons": [
+            {
+                "text": "Shadow copy deletion command",
+                "value": 0.28
+            },
+            {
+                "text": "Many files renamed with new extension",
+                "value": 0.22
+            },
+            {
+                "text": "Imports encryption APIs",
+                "value": 0.14
+            }
+        ],
+        "response": {
+            "quarantined": true,
+            "processKilled": true,
+            "networkBlocked": true,
+            "restored": 18,
+            "total": 18
+        }
+    }
+]
