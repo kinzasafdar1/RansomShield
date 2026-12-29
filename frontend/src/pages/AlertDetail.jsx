@@ -28,6 +28,8 @@ export default function AlertDetail() {
 
   const r = a.response;
   const remaining = r.total - r.restored;
+  const top = [...a.reasons].sort((x, y) => Math.abs(y.value) - Math.abs(x.value))[0];
+  const summary = `${a.score >= 0.5 ? 'Blocked' : 'Allowed'} with a score of ${a.score.toFixed(2)}. Biggest factor: ${top ? top.text.toLowerCase() : 'none'}.`;
 
   const restore = async () => {
     setBusy(true);
@@ -60,6 +62,8 @@ export default function AlertDetail() {
         <StatusBadge status={a.status} />
       </div>
 
+      <p className="muted" style={{ marginBottom: 14 }}>{summary}</p>
+
       <div className="detail">
         <div className="card ring-wrap">
           <ScoreRing score={a.score} />
@@ -71,7 +75,11 @@ export default function AlertDetail() {
         </div>
 
         <div style={{ display: 'grid', gap: 14 }}>
-          <div className="card"><h2>Why it was flagged</h2><ShapBars reasons={a.reasons} /></div>
+          <div className="card">
+            <h2>Why it was flagged</h2>
+            <p className="muted" style={{ marginBottom: 10 }}>Red bars raise the score. The other bars lower it. A longer bar means a bigger effect.</p>
+            <ShapBars reasons={a.reasons} />
+          </div>
           <div className="card">
             <h2>Automated response</h2>
             <ul className="steps">
