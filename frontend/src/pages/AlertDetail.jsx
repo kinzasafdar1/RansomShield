@@ -5,6 +5,7 @@ import { StatusBadge, Source } from '../components/Badge.jsx';
 import ScoreRing from '../components/ScoreRing.jsx';
 import ShapBars from '../components/ShapBars.jsx';
 import Icon from '../components/Icon.jsx';
+import { loadTriage, setTriage } from '../triage.js';
 
 function Step({ done, children }) {
   return (
@@ -20,6 +21,7 @@ export default function AlertDetail() {
   const [a, setA] = useState(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
+  const [mark, setMark] = useState(() => loadTriage()[id]);
 
   useEffect(() => { getAlert(id).then(setA).catch(() => setMsg("Couldn't load this alert.")); }, [id]);
 
@@ -30,6 +32,8 @@ export default function AlertDetail() {
   const remaining = r.total - r.restored;
   const top = [...a.reasons].sort((x, y) => Math.abs(y.value) - Math.abs(x.value))[0];
   const summary = `${a.score >= 0.5 ? 'Blocked' : 'Allowed'} with a score of ${a.score.toFixed(2)}. Biggest factor: ${top ? top.text.toLowerCase() : 'none'}.`;
+
+  const choose = (value) => { setTriage(a.id, value); setMark(value); };
 
   const restore = async () => {
     setBusy(true);
@@ -79,6 +83,17 @@ export default function AlertDetail() {
             <h2>Why it was flagged</h2>
             <p className="muted" style={{ marginBottom: 10 }}>Red bars raise the score. The other bars lower it. A longer bar means a bigger effect.</p>
             <ShapBars reasons={a.reasons} />
+          </div>
+          <div className="card">
+            <h2>Triage</h2>
+            <p className="muted" style={{ marginBottom: 10 }}>
+              {mark ? `Marked as ${mark === 'reviewed' ? 'reviewed' : 'a false positive'}.` : 'Not reviewed yet.'}
+            </p>
+            <div className="row">
+              <button className={`btn ${mark === 'reviewed' ? 'primary' : ''}`} onClick={() => choose('reviewed')}>Mark reviewed</button>
+              <button className={`btn ${mark === 'false_positive' ? 'primary' : ''}`} onClick={() => choose('false_positive')}>False positive</button>
+              {mark && <button className="btn" onClick={() => choose(null)}>Clear</button>}
+            </div>
           </div>
           <div className="card">
             <h2>Automated response</h2>
