@@ -21,3 +21,17 @@ It matches `src/mockData.js` in the frontend.
 
 `dashboard/alerts_sample.json` holds sample alerts in this format. They are
 placeholders for building the UI, not real detections.
+
+## Report fields (US-19)
+These fields are optional. The detection report shows each section only when the field is present.
+
+| Field | Type | Meaning |
+|---|---|---|
+| sha256 | string | SHA-256 hash of the file |
+| fileSize | number | File size in bytes |
+| fileType | string | File type, for example `PE executable (.exe)` |
+| path | string | Where the file was found |
+| timeline | list of `{time, event}` | What happened, in order |
+| recommendations | list of strings | Suggested next steps for the analyst |
+
+The hashes in the sample data are placeholders made up for the demo. They are not the hashes of real files.
